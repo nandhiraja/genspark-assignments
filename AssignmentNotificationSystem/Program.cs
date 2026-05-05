@@ -54,7 +54,7 @@ namespace UnderstandingOOPSApp
 
         void ProcessNotification(string userEmail)
         {   
-            User currentUser = _userService.GetUserEmail(userEmail);
+            User? currentUser = _userService.GetUserEmail(userEmail);
             if (currentUser == null)
             {
                 Console.WriteLine($"Sorry User Not found... Email : {userEmail}");
@@ -67,7 +67,7 @@ namespace UnderstandingOOPSApp
             if(userPreferMode == "1")
             {   
                 Console.WriteLine($"Email send,\nFrom: {userEmail} \nTo: ");
-                User receiver = _userService.GetUserEmail(Console.ReadLine()??"");
+                User? receiver = _userService.GetUserEmail(Console.ReadLine()??"");
                 if (receiver == null)
                 {
                     Console.WriteLine($"Receiver Not found... |  Receiver{receiver}");
@@ -84,7 +84,7 @@ namespace UnderstandingOOPSApp
            if(userPreferMode == "2")
             {   
                 Console.WriteLine($"SMS send,\nFrom: {currentUser.PhoneNumber} \nTo: ");
-                User receiver = _userService.GetUserPhone(Console.ReadLine()??"");
+                User? receiver = _userService.GetUserPhone(Console.ReadLine()??"");
                 if (receiver== null)
                 {
                     Console.WriteLine($"Receiver Not found... |  Receiver {receiver}");
@@ -109,7 +109,7 @@ namespace UnderstandingOOPSApp
                 {
                     Console.WriteLine("Enter Valid Input...");
                 }
-                User receiver;
+                User? receiver;
                 if (userInput.Contains("@"))
                 {
                    receiver = _userService.GetUserEmail(userInput);

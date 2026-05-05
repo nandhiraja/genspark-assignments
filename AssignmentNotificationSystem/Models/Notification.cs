@@ -5,22 +5,22 @@ namespace NotificationSystem.Models
     }
     internal class Notification
     {   
-        public  string from {get; set;}  = string.Empty;
-        public  string to {get; set;} =string.Empty;
-        public string message {get; set;} = string.Empty;
-        public DateTime sendDate {get;set;}
-        public NotificationType notificationMethod; 
+        public  string From {get; set;}  = string.Empty;
+        public  string To {get; set;} =string.Empty;
+        public string Message {get; set;} = string.Empty;
+        public DateTime SendDate {get;set;}
+        public NotificationType NotificationMethod {get; set;} 
         
         public Notification()
         {
-            this.sendDate = DateTime.Now;
+            this.SendDate = DateTime.Now;
         }
         public Notification(string from, string to, string message)
         {
-            this.from = from;
-            this.to =to;
-            this.message = message;
-            this.sendDate = DateTime.Now;
+            this.From = from;
+            this.To =to;
+            this.Message = message;
+            this.SendDate = DateTime.Now;
         }
 
 

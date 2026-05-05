@@ -1,4 +1,4 @@
-﻿using System.Data.Common;
+using System.Data.Common;
 using NotificationSystem.Interface;
 using NotificationSystem.Models;
 using NotificationSystem.Service;
@@ -7,18 +7,23 @@ namespace UnderstandingOOPSApp
 {
     internal class Program
     {              
-        static Dictionary<User,List<Notification>> dataBase =  new Dictionary<User, List<Notification>>();
-        UserService userService = new UserService();
+        static Dictionary<User,List<Notification>> _dataBase =  new Dictionary<User, List<Notification>>();
+        UserService _userService = new UserService();
 
         public Program()
-        {   while(true){
+        {
+
+        }
+
+        public void Run(){
+            while(true){
                 Console.WriteLine("========================== Welcome ================================");
                 Console.WriteLine("\n\n1.Register New Account\n2.Login\n3.Exit");
                 string UserInput =  Console.ReadLine()??"";
                 if(UserInput == "1")
                 {
-                    User newUser = userService.AddUser();
-                    dataBase.Add(newUser,new List<Notification>());
+                    User newUser = _userService.AddUser();
+                    _dataBase.Add(newUser,new List<Notification>());
                     
                 }
                 else if(UserInput =="2")
@@ -44,9 +49,12 @@ namespace UnderstandingOOPSApp
             }
 
         }
+
+
+
         void ProcessNotification(string userEmail)
         {   
-            User currentUser = userService.GetUserEmail(userEmail);
+            User currentUser = _userService.GetUserEmail(userEmail);
             if (currentUser == null)
             {
                 Console.WriteLine($"Sorry User Not found... Email : {userEmail}");
@@ -59,7 +67,7 @@ namespace UnderstandingOOPSApp
             if(userPreferMode == "1")
             {   
                 Console.WriteLine($"Email send,\nFrom: {userEmail} \nTo: ");
-                User receiver = userService.GetUserEmail(Console.ReadLine()??"");
+                User receiver = _userService.GetUserEmail(Console.ReadLine()??"");
                 if (receiver == null)
                 {
                     Console.WriteLine($"Receiver Not found... |  Receiver{receiver}");
@@ -69,14 +77,14 @@ namespace UnderstandingOOPSApp
                 string userMessage = Console.ReadLine()??"";
                 INotification emailNotificationService = new EmailNotificationService();
 
-                Notification email = emailNotificationService.SendNotification(currentUser.email,receiver.email,userMessage);
-                dataBase[currentUser].Add(email);
+                Notification email = emailNotificationService.SendNotification(currentUser.Email,receiver.Email,userMessage);
+                _dataBase[currentUser].Add(email);
 
             }
            if(userPreferMode == "2")
             {   
-                Console.WriteLine($"SMS send,\nFrom: {currentUser.phoneNumber} \nTo: ");
-                User receiver = userService.GetUserPhone(Console.ReadLine()??"");
+                Console.WriteLine($"SMS send,\nFrom: {currentUser.PhoneNumber} \nTo: ");
+                User receiver = _userService.GetUserPhone(Console.ReadLine()??"");
                 if (receiver== null)
                 {
                     Console.WriteLine($"Receiver Not found... |  Receiver {receiver}");
@@ -86,15 +94,15 @@ namespace UnderstandingOOPSApp
                 string userMessage = Console.ReadLine()??"";
                 INotification SMSNotificationService = new SMSNotificationService();
 
-                Notification sms = SMSNotificationService.SendNotification(currentUser.phoneNumber,receiver.phoneNumber,userMessage);
+                Notification sms = SMSNotificationService.SendNotification(currentUser.PhoneNumber,receiver.PhoneNumber,userMessage);
                 
-                dataBase[currentUser].Add(sms);
+                _dataBase[currentUser].Add(sms);
 
             }
             else if(userPreferMode =="3")
             {
                 
-                Console.WriteLine($"Message send,\nFrom: {currentUser.phoneNumber} & {currentUser.email} \nTo: Any one Email/PhoneNo ");
+                Console.WriteLine($"Message send,\nFrom: {currentUser.PhoneNumber} & {currentUser.Email} \nTo: Any one Email/PhoneNo ");
 
                 string userInput = Console.ReadLine()??"";
                 if (userInput == "")
@@ -104,12 +112,12 @@ namespace UnderstandingOOPSApp
                 User receiver;
                 if (userInput.Contains("@"))
                 {
-                   receiver = userService.GetUserEmail(userInput);
+                   receiver = _userService.GetUserEmail(userInput);
 
                 }
                 else
                 {
-                    receiver = userService.GetUserPhone(userInput);
+                    receiver = _userService.GetUserPhone(userInput);
                 }
                 if(receiver == null)
                 {
@@ -123,11 +131,11 @@ namespace UnderstandingOOPSApp
                 INotification SMSNotificationService = new SMSNotificationService();
                 INotification emailNotificationService = new EmailNotificationService();
 
-                Notification email = emailNotificationService.SendNotification(currentUser.email,receiver.email,userMessage);
-                Notification sms = SMSNotificationService.SendNotification(currentUser.phoneNumber,receiver.phoneNumber,userMessage);
+                Notification email = emailNotificationService.SendNotification(currentUser.Email,receiver.Email,userMessage);
+                Notification sms = SMSNotificationService.SendNotification(currentUser.PhoneNumber,receiver.PhoneNumber,userMessage);
                 
-                dataBase[currentUser].Add(email);
-                dataBase[currentUser].Add(sms);
+                _dataBase[currentUser].Add(email);
+                _dataBase[currentUser].Add(sms);
 
             }
             else if(userPreferMode =="4")
@@ -141,7 +149,7 @@ namespace UnderstandingOOPSApp
         }
         static void Main(string[] args)
         {
-            new Program();
+            new Program().Run();
         }
     }
 }

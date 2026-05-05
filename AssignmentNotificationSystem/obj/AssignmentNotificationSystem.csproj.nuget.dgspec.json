@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/nandhiraja/Presidio-Internship/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj": {}
+    "/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-assignments/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj": {}
   },
   "projects": {
-    "/Users/nandhiraja/Presidio-Internship/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj": {
+    "/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-assignments/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/nandhiraja/Presidio-Internship/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj",
+        "projectUniqueName": "/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-assignments/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj",
         "projectName": "AssignmentNotificationSystem",
-        "projectPath": "/Users/nandhiraja/Presidio-Internship/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj",
+        "projectPath": "/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-assignments/AssignmentNotificationSystem/AssignmentNotificationSystem.csproj",
         "packagesPath": "/Users/nandhiraja/.nuget/packages/",
-        "outputPath": "/Users/nandhiraja/Presidio-Internship/AssignmentNotificationSystem/obj/",
+        "outputPath": "/Users/nandhiraja/Presidio-Internship/gitSpace/genspark-assignments/AssignmentNotificationSystem/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/nandhiraja/.nuget/NuGet/NuGet.Config"

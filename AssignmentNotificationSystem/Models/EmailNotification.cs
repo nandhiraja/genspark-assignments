@@ -4,7 +4,7 @@ namespace NotificationSystem.Models
     {
         public EmailNotification()
         {
-            notificationMethod = NotificationType.Email;
+            NotificationMethod = NotificationType.Email;
         }
     }
 }

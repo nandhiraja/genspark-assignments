@@ -8,7 +8,7 @@ namespace NotificationSystem.Service
     internal class UserService
 
     {   
-        static List<User> UserData =new List<User>();
+        static List<User> _userData =new List<User>();
         public User AddUser()
         {   
             Console.WriteLine("\nWelcome to Account Register Process");
@@ -20,17 +20,17 @@ namespace NotificationSystem.Service
             string userPhoneNo = Console.ReadLine()??"";
 
             User newUser = new User(userName,userEmail,userPhoneNo);
-            UserData.Add(newUser);
+            _userData.Add(newUser);
             Console.WriteLine("\nAccount created Successfully\n\n");
             return newUser;
-            
+
         }
 
-        public User GetUserEmail(string userEmail)
+        public User? GetUserEmail(string userEmail)
         {
-            foreach(var user in UserData)
+            foreach(var user in _userData)
             {
-                if(user.email == userEmail)
+                if(user.Email == userEmail)
                 {
                     return user;
                     
@@ -38,11 +38,11 @@ namespace NotificationSystem.Service
             }
             return null;
         }
-        public User GetUserPhone(string userPhoneNumber)
+        public User? GetUserPhone(string userPhoneNumber)
         {
-            foreach(var user in UserData)
+            foreach(var user in _userData)
             {
-                if(user.phoneNumber == userPhoneNumber)
+                if(user.PhoneNumber == userPhoneNumber)
                 {
                     return user;
                     

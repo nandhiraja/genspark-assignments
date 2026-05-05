@@ -4,7 +4,7 @@ namespace NotificationSystem.Models
     {
         public SMSNotification()
         {
-            notificationMethod = NotificationType.SMS;
+            NotificationMethod = NotificationType.SMS;
         }    
     }
 }
